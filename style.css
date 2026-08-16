@@ -1,0 +1,498 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #111;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Верхнее поле цвета #0f0873 с названием сайта */
+.top-header {
+    background-color: #0f0873;
+    width: 100%;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+}
+
+.header-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    display: inline-flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+}
+
+.league-part {
+    background-color: #0056b3;
+    color: #ffffff;
+    padding: 5px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.x-letter {
+    color: #ffffff;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+.trainer-part {
+    background-color: #ffb6c1;
+    color: #333333;
+    padding: 5px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.main-section {
+    background-image: url('фон.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    flex: 1;
+    width: 100%;
+}
+
+.overlay {
+    background-color: rgba(0, 0, 0, 0.65);
+    min-height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 40px;
+    max-width: 1000px;
+    width: 100%;
+}
+
+.nav-btn {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    padding: 12px 24px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+    display: inline-block;
+    text-align: center;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    background-color: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(255, 255, 255, 0.3);
+}
+
+.page-content {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.content-section {
+    display: flex;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 15px;
+    overflow: hidden;
+    max-width: 1000px;
+    width: 100%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 30px;
+}
+
+.content-section.left-media .media-container { order: 1; }
+.content-section.left-media .text-container { order: 2; }
+.content-section.left-text .text-container { order: 1; }
+.content-section.left-text .media-container { order: 2; }
+
+.media-container {
+    flex: 1;
+    min-height: 300px;
+}
+
+.media-container img, 
+.media-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.text-container {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.text-container h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #ffb6c1;
+}
+
+.text-container p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #e0e0e0;
+}
+
+.news-section {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.news-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 25px;
+    color: #ffb6c1;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.news-card {
+    width: 100%;
+    border-radius: 12px;
+    border: 3px solid #0f0873;
+    background: rgba(15, 8, 115, 0.35);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.news-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(15, 8, 115, 0.7);
+    background: rgba(15, 8, 115, 0.65);
+}
+
+.news-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.news-card h3 {
+    font-size: 1.2rem;
+    color: #fff;
+}
+
+.news-card p {
+    font-size: 0.95rem;
+    color: #e0e0e0;
+    line-height: 1.5;
+}
+
+.news-date {
+    font-size: 0.85rem;
+    color: #ffb6c1;
+    white-space: nowrap;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 5px 12px;
+    border-radius: 20px;
+    flex-shrink: 0;
+}
+
+.schedule-card {
+    width: 100%;
+    border: 3px solid #0f0873;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+    background: #111;
+}
+
+.match-datetime {
+    font-size: 1.1rem;
+    color: #ffb6c1;
+    font-weight: bold;
+    background: rgba(15, 8, 115, 0.85);
+    padding: 6px 18px;
+    border-radius: 20px;
+    border: 1px solid #0f0873;
+    z-index: 3;
+}
+
+.match-teams-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    z-index: 1;
+}
+
+.team-bg-left {
+    flex: 1;
+    height: 100%;
+    object-fit: cover;
+    clip-path: polygon(0 0, 100% 0, 75% 100%, 0 100%);
+    filter: brightness(0.4);
+}
+
+.team-bg-right {
+    flex: 1;
+    height: 100%;
+    object-fit: cover;
+    clip-path: polygon(25% 0, 100% 0, 100% 100%, 0 100%);
+    filter: brightness(0.4);
+}
+
+.match-content-row {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 10px;
+}
+
+.team-side {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+}
+
+.team-side.right {
+    justify-content: flex-end;
+    text-align: right;
+}
+
+.team-name {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+.match-score-wrapper {
+    padding: 10px 25px;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #ffb6c1;
+    background: rgba(15, 8, 115, 0.85);
+    border: 2px solid #0f0873;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+}
+
+.teams-container-page {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.team-block-title {
+    font-size: 2rem;
+    color: #ffb6c1;
+    margin-bottom: 25px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.players-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    width: 100%;
+}
+
+.player-card {
+    background: rgba(0, 0, 0, 0.8);
+    border: 3px solid #0f0873;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.player-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(15, 8, 115, 0.7);
+}
+
+.player-photo-box {
+    width: 100%;
+    height: 220px;
+}
+
+.player-photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.player-text-box {
+    padding: 20px;
+    background: rgba(15, 8, 115, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.player-name {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.player-stats {
+    font-size: 0.95rem;
+    color: #e0e0e0;
+    line-height: 1.5;
+}
+
+.under-construction {
+    background: rgba(0, 0, 0, 0.85);
+    border: 3px solid #0f0873;
+    border-radius: 15px;
+    padding: 60px 40px;
+    text-align: center;
+    width: 100%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.under-construction h2 {
+    font-size: 2.5rem;
+    color: #ffb6c1;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.under-construction p {
+    font-size: 1.2rem;
+    color: #aaa;
+}
+
+.site-footer {
+    background-color: #0f0873;
+    width: 100%;
+    padding: 30px 40px;
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.4);
+    margin-top: auto;
+}
+
+.footer-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-col h3 {
+    font-size: 1.3rem;
+    color: #ffb6c1;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.footer-col p, .footer-col a {
+    font-size: 1rem;
+    color: #ffffff;
+    text-decoration: none;
+    line-height: 1.5;
+}
+
+.footer-col a:hover {
+    color: #ffb6c1;
+    text-decoration: underline;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+    .header-title { font-size: 1.8rem; }
+    .content-section { flex-direction: column; }
+    .content-section.left-text .text-container { order: 2; }
+    .content-section.left-text .media-container { order: 1; }
+    .text-container { padding: 20px; }
+    
+    .news-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 15px;
+    }
+    .news-date { align-self: flex-end; }
+    .players-grid { grid-template-columns: 1fr; }
+    .match-content-row { flex-direction: column; gap: 15px; }
+    .team-side.right { justify-content: flex-start; text-align: left; flex-direction: row-reverse; }
+    .footer-container { flex-direction: column; align-items: center; text-align: center; }
+}
